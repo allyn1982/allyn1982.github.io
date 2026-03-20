@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yannan Lin, MD MPH PhD | UCLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --ink: #1A1612;
+    --rust: #C0522A;
+    --sage: #7A9E7E;
+    --slate: #4A5568;
+    --warm-gray: #8A8279;
+    --border: rgba(26,22,18,0.1);
+    --card-bg: rgba(255,255,255,0.7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(247,244,239,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rust);
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    min-height: 100vh;
+    padding: 9rem 4rem 5rem;
+    position: relative;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO / ABOUT ── */
+  #about {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 7rem;
+  }
+
+  #about.active {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .hero-text .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-text .bio {
+    font-size: 1.02rem;
+    color: var(--slate);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.2rem;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--slate);
+    background: var(--card-bg);
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--rust); border-color: var(--rust); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* hero portrait */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .portrait-frame {
+    width: 340px;
+    height: 400px;
+    position: relative;
+  }
+
+  .portrait-bg {
+    position: absolute;
+    bottom: -16px; right: -16px;
+    width: 100%; height: 100%;
+    background: var(--sage);
+    opacity: 0.15;
+    border-radius: 4px;
+  }
+
+  .portrait-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #d4c5b5 0%, #b8a99a 100%);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-placeholder {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+  }
+
+  .stats-row {
+    position: absolute;
+    bottom: 1.5rem; left: -2.5rem;
+    background: white;
+    border-radius: 6px;
+    padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(26,22,18,0.1);
+    display: flex;
+    gap: 2rem;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 0.2rem;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .section-header p {
+    color: var(--slate);
+    max-width: 600px;
+    margin-top: 0.8rem;
+  }
+
+  /* ── RESEARCH ── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .research-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(26,22,18,0.08);
+  }
+
+  .research-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--rust) 0%, #e07a50 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .research-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .research-card p {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+
+  .pub-item {
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .pub-item:first-child { border-top: 1px solid var(--border); }
+
+  .pub-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    padding-top: 0.15rem;
+  }
+
+  .pub-content h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .pub-content .authors {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-content .authors strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .pub-venue {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .pub-tag {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(192,82,42,0.08);
+    color: var(--rust);
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 0.2rem;
+  }
+
+  /* ── CV ── */
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+  }
+
+  .cv-section { margin-bottom: 2.5rem; }
+
+  .cv-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cv-entry {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .cv-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rust);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .cv-entry-content h4 {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 0.1rem;
+  }
+
+  .cv-entry-content .cv-sub {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+  }
+
+  .cv-entry-content .cv-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--rust);
+    margin-bottom: 0.1rem;
+  }
+
+  .skills-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .skill-pill {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--slate);
+    background: var(--card-bg);
+  }
+
+  /* ── CONTACT ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info p {
+    color: var(--slate);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .contact-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .social-card:hover {
+    border-color: var(--rust);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,22,18,0.06);
+  }
+
+  .social-card .sc-icon {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* ── DECORATIVE LINE ── */
+  .deco-line {
+    width: 48px;
+    height: 3px;
+    background: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .section { padding: 7rem 1.5rem 4rem; }
+    #about.active { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { display: none; }
+    .cv-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-links-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showSection('about')">Yannan Lin</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('about')">About</a></li>
+    <li><a href="#" onclick="showSection('research')">Research</a></li>
+    <li><a href="#" onclick="showSection('publications')">Publications</a></li>
+    <li><a href="#" onclick="showSection('cv')">CV</a></li>
+    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ───────────────────── ABOUT ───────────────────── -->
+<section id="about" class="section active">
+  <div class="hero-text">
+    <p class="eyebrow">Postdoctoral Scholar · UCLA Health</p>
+    <h1>Yannan Lin,<br><em>MD MPH PhD</em></h1>
+    <p class="bio">
+      I am a postdoctoral fellow at the UCLA Medical &amp; Imaging Informatics (MII) Group. My research sits at the intersection of <strong>artificial intelligence, medical imaging, and health services research</strong> — building smarter tools for cancer screening, clinical workflow design, and health equity.
+    </p>
+    <div class="badge-row">
+      <span class="badge">Health Services Research</span>
+      <span class="badge">Medical Informatics</span>
+      <span class="badge">AI in Medicine</span>
+      <span class="badge">Lung Cancer Screening</span>
+      <span class="badge">Breast Imaging</span>
+    </div>
+    <div class="hero-links">
+      <a href="#" class="btn btn-primary" onclick="showSection('publications')">View Publications</a>
+      <a href="#" class="btn btn-outline" onclick="showSection('contact')">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="portrait-frame">
+      <div class="portrait-bg"></div>
+      <div class="portrait-img">
+        <span class="portrait-placeholder">YL</span>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">159+</div>
+        <div class="stat-label">Citations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">23+</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Talks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── RESEARCH ───────────────────── -->
+<section id="research" class="section">
+  <div class="section-header">
+    <p class="eyebrow">What I Work On</p>
+    <h2>Research Focus</h2>
+    <p>My work combines machine learning, operations research, and clinical epidemiology to improve early cancer detection and optimize healthcare delivery.</p>
+  </div>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="research-icon">🫁</div>
+      <h3>Lung Cancer Screening</h3>
+      <p>Developing AI-powered tools to improve adherence to low-dose CT lung cancer screening guidelines, including NLP models for smoking history extraction (SmokeBERT) and studying the impact of the 2021 USPSTF guideline changes on clinical populations.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🔬</div>
+      <h3>Breast Imaging & AI Workflow</h3>
+      <p>Using discrete event simulation and AI-aided interpretation to redesign mammography screening workflows. Proposing same-day diagnostic workups that reduce patient anxiety and improve throughput in high-volume breast imaging centers.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🧠</div>
+      <h3>Clinical NLP & Deep Learning</h3>
+      <p>Developing BERT-based models and graph neural network architectures (including Mamba-hybrid models) to extract structured information from clinical narratives and histopathology data for downstream risk prediction.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">📊</div>
+      <h3>Health Services & Equity</h3>
+      <p>Investigating social and emotional barriers to lung cancer screening adherence, disparities in screening participation, and how public health guidelines translate into real-world clinical outcomes across diverse populations.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">⚕️</div>
+      <h3>AI-Human Collaboration</h3>
+      <p>Studying optimal task-sharing between radiologists and AI systems in mammography screening to reduce costs while maintaining diagnostic quality — including simulation studies and prospective workflow evaluations.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">💻</div>
+      <h3>Medical Imaging Informatics</h3>
+      <p>Early-stage work on end-to-end pulmonary nodule detection and malignancy classification (EDICNet) using CT imaging, bridging radiomics with interpretable deep learning for clinical decision support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── PUBLICATIONS ───────────────────── -->
+<section id="publications" class="section">
+  <div class="section-header">
+    <p class="eyebrow">Peer-Reviewed Work</p>
+    <h2>Publications</h2>
+    <p>Selected publications in health informatics, AI in medicine, and cancer screening. Full list on <a href="https://scholar.google.com/citations?user=EqeDuukAAAAJ&hl=en" target="_blank" style="color:var(--rust)">Google Scholar</a>.</p>
+  </div>
+
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Using Discrete Event Simulation to Design and Assess an AI-aided Workflow for Same-day Diagnostic Testing of Women Undergoing Breast Screening</h4>
+        <div class="authors"><strong>Lin Y</strong>, et al.</div>
+        <div class="pub-venue">AMIA Annual Symposium Proceedings · PMC11141813</div>
+      </div>
+      <span class="pub-tag">Workflow Design</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Lung Cancer Screening with Low-Dose Computed Tomography — Where Do We Go From Here?</h4>
+        <div class="authors">Prosper AE, <strong>Lin Y</strong>, Aberle DR</div>
+        <div class="pub-venue">Journal of the National Cancer Institute · Vol 116(12)</div>
+      </div>
+      <span class="pub-tag">Editorial</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Analyzing Patient Characteristics and Lung Cancer Outcomes Pre and Post the 2021 USPSTF Lung Cancer Screening Guidelines</h4>
+        <div class="authors"><strong>Lin Y</strong>, et al.</div>
+        <div class="pub-venue">Radiology / Radiological Sciences</div>
+      </div>
+      <span class="pub-tag">Health Services</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>SmokeBERT: A BERT-based Model for Quantitative Smoking History Extraction from Clinical Narratives to Improve Lung Cancer Screening</h4>
+        <div class="authors"><strong>Lin Y</strong>, et al.</div>
+        <div class="pub-venue">Journal of Biomedical Informatics</div>
+      </div>
+      <span class="pub-tag">NLP · AI</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Combining Graph Neural Networks and Mamba to Capture Local and Global Tissue Spatial Organization in Computational Pathology</h4>
+        <div class="authors"><strong>Lin Y</strong>, et al.</div>
+        <div class="pub-venue">Radiology: Artificial Intelligence</div>
+      </div>
+      <span class="pub-tag">Deep Learning</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Evaluating an Information Theoretic Approach for Selecting Features in Lung Cancer Risk Models</h4>
+        <div class="authors"><strong>Lin Y</strong>, et al.</div>
+        <div class="pub-venue">Journal of Biomedical Informatics</div>
+      </div>
+      <span class="pub-tag">Feature Selection</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2020</div>
+      <div class="pub-content">
+        <h4>EDICNet: An End-to-End Detection and Interpretable Malignancy Classification Network for Pulmonary Nodules in Computed Tomography</h4>
+        <div class="authors"><strong>Lin Y</strong>, Wei L, Han SX, Aberle DR, Hsu W</div>
+        <div class="pub-venue">Proc. SPIE 11314, Medical Imaging 2020: Computer-Aided Diagnosis · PMID: 32606487</div>
+      </div>
+      <span class="pub-tag">Deep Learning</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── CV ───────────────────── -->
+<section id="cv" class="section">
+  <div class="section-header">
+    <p class="eyebrow">Background</p>
+    <h2>Curriculum Vitae</h2>
+  </div>
+
+  <div class="cv-grid">
+    <div>
+      <div class="cv-section">
+        <div class="cv-section-title">Education</div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">PhD</div>
+            <h4>University of California, Los Angeles</h4>
+            <div class="cv-sub">Medical Informatics · David Geffen School of Medicine</div>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">MPH</div>
+            <h4>Master of Public Health</h4>
+            <div class="cv-sub">UCLA Fielding School of Public Health</div>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">MD</div>
+            <h4>Doctor of Medicine</h4>
+            <div class="cv-sub">Clinical & public health background</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Current Position</div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">Present</div>
+            <h4>Postdoctoral Fellow</h4>
+            <div class="cv-sub">UCLA Medical &amp; Imaging Informatics (MII) Group<br>Department of Radiological Sciences</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Affiliations</div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <h4>UCLA Health</h4>
+            <div class="cv-sub">924 Westwood Blvd, Suite 420, Los Angeles, CA</div>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <h4>U.S. Department of Veterans Affairs</h4>
+            <div class="cv-sub">Collaborative research on veterans' health outcomes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cv-section">
+        <div class="cv-section-title">Research Interests</div>
+        <div class="skills-cloud">
+          <span class="skill-pill">Cancer Screening Optimization</span>
+          <span class="skill-pill">Medical NLP</span>
+          <span class="skill-pill">Deep Learning</span>
+          <span class="skill-pill">Discrete Event Simulation</span>
+          <span class="skill-pill">Health Equity</span>
+          <span class="skill-pill">AI-Human Collaboration</span>
+          <span class="skill-pill">Lung Cancer</span>
+          <span class="skill-pill">Breast Imaging</span>
+          <span class="skill-pill">Clinical Decision Support</span>
+          <span class="skill-pill">EHR Analytics</span>
+          <span class="skill-pill">Radiomics</span>
+          <span class="skill-pill">Computational Pathology</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 2rem;">
+        <div class="cv-section-title">Funding & Grants</div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">R21 HS029257</div>
+            <h4>AHRQ — Agency for Healthcare Research and Quality</h4>
+            <div class="cv-sub">AI-aided breast imaging workflow optimization (U.S. Department of Health and Human Services)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 2rem;">
+        <div class="cv-section-title">Selected Presentations (50+)</div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">2025</div>
+            <h4>American Thoracic Society (ATS) International Conference</h4>
+            <div class="cv-sub">Lung cancer screening adherence — San Francisco, CA</div>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">2025</div>
+            <h4>IISE Annual Conference — 5 Talks</h4>
+            <div class="cv-sub">Institute of Industrial and Systems Engineers — Atlanta, GA</div>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-dot"></div>
+          <div class="cv-entry-content">
+            <div class="cv-date">2025</div>
+            <h4>World Conference on Lung Cancer (WCLC)</h4>
+            <div class="cv-sub">Session speaker representing both AI and clinical fields</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── CONTACT ───────────────────── -->
+<section id="contact" class="section">
+  <div class="section-header">
+    <p class="eyebrow">Get in Touch</p>
+    <h2>Contact</h2>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="deco-line"></div>
+      <h3>Let's Connect</h3>
+      <p>I'm happy to discuss research collaborations, speaking opportunities, or postdoctoral opportunities. Feel free to reach out via email or connect on any of the platforms below.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div style="font-weight:500; font-size:0.88rem;">Email</div>
+          <a href="mailto:yannanlin@mednet.ucla.edu" style="color:var(--rust); font-size:0.88rem; text-decoration:none;">yannanlin@mednet.ucla.edu</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div style="font-weight:500; font-size:0.88rem;">Office</div>
+          <div style="font-size:0.85rem; color:var(--slate);">924 Westwood Blvd, Suite 420<br>Los Angeles, CA 90024</div>
+        </div>
+      </div>
+
+      <div class="contact-links-grid">
+        <a href="https://scholar.google.com/citations?user=EqeDuukAAAAJ&hl=en" target="_blank" class="social-card">
+          <div class="sc-icon">G</div>
+          <span>Google Scholar</span>
+        </a>
+        <a href="https://github.com/allyn1982" target="_blank" class="social-card">
+          <div class="sc-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/yannan-lin-786238344" target="_blank" class="social-card">
+          <div class="sc-icon">in</div>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://www.researchgate.net/profile/Yannan-Lin-2" target="_blank" class="social-card">
+          <div class="sc-icon">RG</div>
+          <span>ResearchGate</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; backdrop-filter: blur(8px);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem;">UCLA MII Group</h3>
+        <p style="font-size: 0.88rem; color: var(--slate); margin-bottom: 1.5rem; line-height: 1.7;">
+          The Medical &amp; Imaging Informatics Group focuses on developing and applying computational methods to improve clinical decision-making, health care delivery, and biomedical research.
+        </p>
+        <a href="https://mii.ucla.edu" target="_blank" class="btn btn-outline" style="font-size:0.8rem;">Visit MII Group →</a>
+
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin-bottom: 1rem;">Collaborators</div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div style="font-size: 0.85rem; color: var(--slate);">Prof. William Hsu · UCLA (PI, Medical Informatics)</div>
+            <div style="font-size: 0.85rem; color: var(--slate);">Prof. Denise Aberle · UCLA Radiology</div>
+            <div style="font-size: 0.85rem; color: var(--slate);">Dr. Ashley Prosper · UCLA Radiology</div>
+            <div style="font-size: 0.85rem; color: var(--slate);">Dr. YongKyung Oh · UCLA Health</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yannan Lin · UCLA Medical &amp; Imaging Informatics · Built with care
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      // Force reflow for animation
+      void target.offsetWidth;
+    }
+    // Update nav link states
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = '';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  // Prevent default on all nav links
+  document.querySelectorAll('.nav-links a, .nav-logo').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
