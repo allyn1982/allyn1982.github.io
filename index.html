@@ -590,6 +590,7 @@
     <li><a href="#" onclick="showSection('research')">Research</a></li>
     <li><a href="#" onclick="showSection('publications')">Publications</a></li>
     <li><a href="#" onclick="showSection('cv')">CV</a></li>
+    <li><a href="#" onclick="showSection('news')">News & Media</a></li>
     <li><a href="#" onclick="showSection('contact')">Contact</a></li>
   </ul>
 </nav>
@@ -892,6 +893,75 @@
   </div>
 </section>
 
+<!-- ───────────────────── NEWS & MEDIA ───────────────────── -->
+<section id="news" class="section">
+  <div class="section-header">
+    <p class="eyebrow">Press & Media</p>
+    <h2>News & Media</h2>
+    <p>Media coverage, press features, and video appearances about my research.</p>
+  </div>
+
+  <!-- VIDEO -->
+  <div style="margin-bottom: 3.5rem;">
+    <div style="font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:1.2rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border);">Featured Video</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+      <div style="border-radius:8px; overflow:hidden; box-shadow:0 8px 32px rgba(26,22,18,0.12); aspect-ratio:16/9;">
+        <iframe
+          width="100%" height="100%"
+          src="https://www.youtube.com/embed/me386ylhHU8"
+          title="Yannan Lin — Research Talk"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="display:block; width:100%; height:100%; min-height:220px;">
+        </iframe>
+      </div>
+      <div style="padding-top:0.5rem;">
+        <span style="font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust);">YouTube · Talk</span>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; margin:0.5rem 0 0.8rem; line-height:1.35;">Research Presentation</h3>
+        <p style="font-size:0.88rem; color:var(--slate); line-height:1.75; margin-bottom:1.2rem;">
+          Watch this recorded presentation where Yannan discusses her research on lung cancer screening, AI-driven clinical workflows, and improving health equity in cancer detection.
+        </p>
+        <a href="https://www.youtube.com/watch?v=me386ylhHU8&t=7s" target="_blank" class="btn btn-outline" style="font-size:0.8rem;">Watch on YouTube →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESS COVERAGE -->
+  <div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:1.2rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border);">Press Coverage</div>
+    <div style="display:flex; flex-direction:column; gap:0;">
+
+      <!-- Article 1 -->
+      <div style="display:grid; grid-template-columns:auto 1fr auto; gap:1.5rem; padding:1.8rem 0; border-bottom:1px solid var(--border); align-items:start;">
+        <div style="width:48px; height:48px; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">📰</div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--warm-gray); margin-bottom:0.3rem;">AuntMinnie · July 2025</div>
+          <h4 style="font-size:0.98rem; font-weight:500; line-height:1.5; margin-bottom:0.4rem; color:var(--ink);">2021 USPSTF LCS Guidelines Boosted Uptake but Disparities Persist</h4>
+          <p style="font-size:0.85rem; color:var(--slate); line-height:1.7;">
+            Coverage of Lin et al.'s analysis examining how the updated 2021 USPSTF lung cancer screening guidelines expanded eligibility and increased uptake — while revealing persistent disparities in screening participation across demographic groups.
+          </p>
+        </div>
+        <a href="https://www.auntminnie.com/clinical-news/ct/article/15751158/2021-uspstf-lcs-guidelines-boosted-uptake-but-disparities-persist" target="_blank" class="btn btn-outline" style="font-size:0.78rem; white-space:nowrap; align-self:start;">Read Article →</a>
+      </div>
+
+      <!-- Article 2 -->
+      <div style="display:grid; grid-template-columns:auto 1fr auto; gap:1.5rem; padding:1.8rem 0; border-bottom:1px solid var(--border); align-items:start;">
+        <div style="width:48px; height:48px; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">📰</div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--warm-gray); margin-bottom:0.3rem;">AuntMinnie · May 2023</div>
+          <h4 style="font-size:0.98rem; font-weight:500; line-height:1.5; margin-bottom:0.4rem; color:var(--ink);">Negative Results from LCS Translate to Lack of Screening Follow-up</h4>
+          <p style="font-size:0.85rem; color:var(--slate); line-height:1.7;">
+            Feature on Lin et al.'s <em>JAMA Network Open</em> study of 1,979 adults showing that patients with consecutive negative Lung-RADS 1/2 results are significantly more likely to skip annual follow-up — highlighting the urgent need for targeted patient outreach and education.
+          </p>
+        </div>
+        <a href="https://www.auntminnie.com/clinical-news/ct/article/15633497/negative-results-from-lcs-translate-to-lack-of-screening-follow-up" target="_blank" class="btn btn-outline" style="font-size:0.78rem; white-space:nowrap; align-self:start;">Read Article →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ───────────────────── CONTACT ───────────────────── -->
 <section id="contact" class="section">
   <div class="section-header">
@@ -909,7 +979,7 @@
         <div class="contact-icon">✉️</div>
         <div>
           <div style="font-weight:500; font-size:0.88rem;">Email</div>
-          <a href="mailto:yannanlin@mednet.ucla.edu" style="color:var(--rust); font-size:0.88rem; text-decoration:none;">yannanlin@mednet.ucla.edu</a>
+          <a href="/cdn-cgi/l/email-protection#7d041c13131c131114133d10181913180953081e111c53181908" style="color:var(--rust); font-size:0.88rem; text-decoration:none;"><span class="__cf_email__" data-cfemail="a4ddc5cacac5cac8cdcae4c9c1c0cac1d08ad1c7c8c58ac1c0d1">[email&#160;protected]</span></a>
         </div>
       </div>
 
@@ -969,7 +1039,7 @@
   © 2026 Yannan Lin · UCLA Medical &amp; Imaging Informatics · Built with care
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   function showSection(id) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     const target = document.getElementById(id);
@@ -982,14 +1052,4 @@
     document.querySelectorAll('.nav-links a').forEach(a => {
       a.style.color = '';
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return false;
-  }
-
-  // Prevent default on all nav links
-  document.querySelectorAll('.nav-links a, .nav-logo').forEach(a => {
-    a.addEventListener('click', e => e.preventDefault());
-  });
-</script>
-</body>
-</html>
+    window.scrollTo
