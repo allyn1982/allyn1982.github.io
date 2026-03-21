@@ -584,14 +584,14 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo" onclick="showSection('about')">Yannan Lin</a>
+  <a href="#about" class="nav-logo" data-section="about">Yannan Lin</a>
   <ul class="nav-links">
-    <li><a href="#" onclick="showSection('about')">About</a></li>
-    <li><a href="#" onclick="showSection('research')">Research</a></li>
-    <li><a href="#" onclick="showSection('publications')">Publications</a></li>
-    <li><a href="#" onclick="showSection('cv')">CV</a></li>
-    <li><a href="#" onclick="showSection('news')">News & Media</a></li>
-    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+    <li><a href="#about" data-section="about">About</a></li>
+    <li><a href="#research" data-section="research">Research</a></li>
+    <li><a href="#publications" data-section="publications">Publications</a></li>
+    <li><a href="#cv" data-section="cv">CV</a></li>
+    <li><a href="#news" data-section="news">News &amp; Media</a></li>
+    <li><a href="#contact" data-section="contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -611,8 +611,8 @@
       <span class="badge">Breast Imaging</span>
     </div>
     <div class="hero-links">
-      <a href="#" class="btn btn-primary" onclick="showSection('publications')">View Publications</a>
-      <a href="#" class="btn btn-outline" onclick="showSection('contact')">Get in Touch</a>
+      <a href="#publications" data-section="publications" class="btn btn-primary">View Publications</a>
+      <a href="#contact" data-section="contact" class="btn btn-outline">Get in Touch</a>
     </div>
   </div>
 
@@ -1039,17 +1039,30 @@
   © 2026 Yannan Lin · UCLA Medical &amp; Imaging Informatics · Built with care
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   function showSection(id) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    const target = document.getElementById(id);
+    document.querySelectorAll('.section').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    var target = document.getElementById(id);
     if (target) {
       target.classList.add('active');
-      // Force reflow for animation
-      void target.offsetWidth;
     }
-    // Update nav link states
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.style.color = '';
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Show only about on load
+    showSection('about');
+
+    // Attach click handlers to all nav links and data-section anchors
+    document.querySelectorAll('[data-section]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(this.getAttribute('data-section'));
+      });
     });
-    window.scrollTo
+  });
+</script>
+</body>
+</html>
